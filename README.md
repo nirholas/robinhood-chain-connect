@@ -1,11 +1,11 @@
-# hood-connect
+# hood-connect: wallet and onboarding kit for Robinhood Chain dApps
 
 <!-- three.ws:badges -->
 [![GitHub stars](https://img.shields.io/github/stars/nirholas/robinhood-chain-connect?style=flat&logo=github)](https://github.com/nirholas/robinhood-chain-connect/stargazers) [![Last commit](https://img.shields.io/github/last-commit/nirholas/robinhood-chain-connect?style=flat)](https://github.com/nirholas/robinhood-chain-connect/commits) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat)](https://github.com/nirholas/robinhood-chain-connect/pulls) [![AI agent friendly](https://img.shields.io/badge/AI%20agents-AGENTS.md%20%2B%20llms.txt-6d5dfc?style=flat)](https://github.com/nirholas/robinhood-chain-connect/blob/HEAD/AGENTS.md)
 <!-- /three.ws:badges -->
 
 
-**Wallet and onboarding kit for [Robinhood Chain](https://docs.robinhood.com/chain/) dApps (chain 4663 / 46630): one component for add network, fund, connect.**
+**hood-connect is a TypeScript wallet and onboarding kit for [Robinhood Chain](https://docs.robinhood.com/chain/) dApps (mainnet 4663, testnet 46630) that takes a visitor through add network, fund, connect with one React component, wagmi connector or web component.**
 
 A first-time visitor to a Robinhood Chain dApp almost always has a wallet, almost never has
 the network added, and has a zero balance on it. Every dApp rebuilds that same three-step
@@ -14,7 +14,7 @@ user rejected the prompt, chain add refused, a prompt already open. `hood-connec
 whole thing as one exhaustive state machine and ships the UI for it, in React, in wagmi, and
 as a framework-free web component.
 
-Docs: **https://nirholas.github.io/hood-connect/**
+Docs: **https://nirholas.github.io/robinhood-chain-connect/**
 
 ## Why the chain parameters are the load-bearing part
 
@@ -58,7 +58,7 @@ the real code inside.
 npm install hood-connect viem
 ```
 
-Node >= 20. `viem` is a peer dependency. `react`, `wagmi`, `@wagmi/core`, and
+Node `^22.20.0 || >=24.5.0` (the `engines` range). `viem` is a peer dependency. `react`, `wagmi`, `@wagmi/core`, and
 `qrcode-generator` are optional peers: install only the ones whose entry point you import.
 
 ## The state machine
@@ -326,6 +326,44 @@ See [INTEGRATION.md](./INTEGRATION.md) for wiring into Next.js, Vite, wagmi, and
 - **Testnet has no documented public bridge.** `receive` is the only default route there.
 - **`config` is read once per machine.** To retarget a different network, remount the
   component (see `examples/react/src/App.tsx`) or create a new machine.
+
+## FAQ
+
+### What is hood-connect?
+
+An npm package (`hood-connect`) with four entry points: the core state machine (`hood-connect`), React (`hood-connect/react`), wagmi (`hood-connect/wagmi`) and a web component (`hood-connect/element`). It walks a visitor through three steps: connect a wallet, get onto Robinhood Chain, and fund the account.
+
+### Which chains does it add, and with what parameters?
+
+Mainnet chain ID 4663 (`0x1237`) with RPC `https://rpc.mainnet.chain.robinhood.com`, and testnet 46630 (`0xb626`). Both use ETH as the native currency and `https://robinhoodchain.blockscout.com` as the explorer for mainnet. The exact objects are `hoodMainnet.addChainParameter` and `hoodTestnet.addChainParameter` in `src/core/chains.ts`, and `tests/chains.test.ts` pins them against viem's definitions.
+
+### What happens when the wallet has never seen Robinhood Chain?
+
+`wallet_switchEthereumChain` fails with 4902. `switchChain()` treats that as the signal to call `wallet_addEthereumChain` and retry, so the visitor sees one add-network prompt instead of an error.
+
+### Does it move funds or call a bridge?
+
+No. The funding step shows links built in `src/core/funding.ts`: the Arbitrum bridge portal, Relay, Across, Stargate, and a `receive` route with the user's address, an EIP-681 URI that carries `@4663`, and a QR code. Nothing signs a transaction or holds a key. Add your own links with `funding.extraRoutes`, or replace the defaults with `funding.routes`.
+
+### Which wallets does it detect?
+
+Wallets that announce themselves through EIP-6963, plus a plain `window.ethereum` unless you pass `includeLegacyWindowEthereum: false`. The "no wallet" verdict waits `detectionTimeoutMs` (default 600 ms) so a slow extension is not mistaken for a missing one.
+
+### Does it work with server rendering?
+
+Yes. On the server the machine stays in the `idle` status and the provider store returns a stable server snapshot. For wagmi, `createHoodConfig({ ssr: true })` is the Next.js form. See [INTEGRATION.md](./INTEGRATION.md).
+
+### How are failures reported?
+
+Actions resolve with the new state and put the failure in `state.error`, a `HoodConnectError` with `code` (for example `user-rejected`, `request-pending`, `chain-add-failed`, `unsupported-method`, `wallet-locked`), a user-safe `hint`, `retryable` and the original `providerCode`.
+
+### When does a visitor count as funded?
+
+When the native balance is above `minNativeWei` (default `0n`, so any non-zero ETH balance). Set `requireFunding: false` to skip the fund step. While unfunded, balances are re-read every `balanceRefreshIntervalMs` (default 12000 ms; `0` disables polling) so a bridge deposit advances the UI on its own.
+
+### Are the QR code and wagmi required?
+
+No. `react`, `wagmi`, `@wagmi/core` and `qrcode-generator` are optional peer dependencies. Without `qrcode-generator` the funding step still shows the address, a copy button, the explorer link and the EIP-681 URI.
 
 ## Related
 

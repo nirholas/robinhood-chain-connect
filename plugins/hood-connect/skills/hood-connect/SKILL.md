@@ -13,7 +13,7 @@ description: Add wallet connect, add-network, and funding onboarding for Robinho
 npm install hood-connect viem
 ```
 
-Node 20+. `viem` is a peer dependency. `react`, `wagmi`, `@wagmi/core` and `qrcode-generator` are optional peers: install only what the entry point you import needs.
+Node `^22.20.0 || >=24.5.0`. `viem` is a peer dependency. `react`, `wagmi`, `@wagmi/core` and `qrcode-generator` are optional peers: install only what the entry point you import needs.
 
 ## Pick an entry point
 

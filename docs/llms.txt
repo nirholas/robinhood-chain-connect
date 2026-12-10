@@ -1,0 +1,17 @@
+# hood-connect
+
+> hood-connect: wallet and onboarding kit for Robinhood Chain dApps (mainnet 4663, testnet 46630). Add network, fund and connect with one React component, wagmi connector or web component. EIP-6963 wallet discovery, exhaustive onboarding state machine, no bridge contract calls.
+
+## Docs
+
+- [Documentation site](https://nirholas.github.io/robinhood-chain-connect/): the flow, chain parameters, surfaces and funding routes
+- [README](https://github.com/nirholas/robinhood-chain-connect/blob/HEAD/README.md): install, quickstarts for React, wagmi and plain HTML, API reference
+- [FAQ](https://github.com/nirholas/robinhood-chain-connect/blob/HEAD/README.md#faq)
+- [INTEGRATION.md](https://github.com/nirholas/robinhood-chain-connect/blob/HEAD/INTEGRATION.md): Next.js, Vite, wagmi, plain page
+- [Full text for LLMs](https://github.com/nirholas/robinhood-chain-connect/blob/HEAD/llms-full.txt)
+
+## Project
+
+- [Source](https://github.com/nirholas/robinhood-chain-connect)
+- [npm](https://www.npmjs.com/package/hood-connect)
+- [Issues](https://github.com/nirholas/robinhood-chain-connect/issues)

@@ -4,7 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>hood-connect: wallet and onboarding kit for Robinhood Chain dApps</title>
-<meta name="description" content="One component for add network, fund, connect on Robinhood Chain (4663 / 46630). EIP-6963 discovery, an exhaustive onboarding state machine, SSR-safe React hooks, a wagmi connector, and a web component.">
+<meta name="description" content="hood-connect is a wallet and onboarding kit for Robinhood Chain (4663 / 46630) dApps: add network, fund and connect with one React component, wagmi connector or web component. EIP-6963 discovery and an exhaustive onboarding state machine.">
+<link rel="canonical" href="https://nirholas.github.io/robinhood-chain-connect/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="hood-connect">
+<meta property="og:title" content="hood-connect: wallet and onboarding kit for Robinhood Chain dApps">
+<meta property="og:description" content="hood-connect is a wallet and onboarding kit for Robinhood Chain (4663 / 46630) dApps: add network, fund and connect with one React component, wagmi connector or web component. EIP-6963 discovery and an exhaustive onboarding state machine.">
+<meta property="og:url" content="https://nirholas.github.io/robinhood-chain-connect/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="hood-connect: wallet and onboarding kit for Robinhood Chain dApps">
+<meta name="twitter:description" content="hood-connect is a wallet and onboarding kit for Robinhood Chain (4663 / 46630) dApps: add network, fund and connect with one React component, wagmi connector or web component. EIP-6963 discovery and an exhaustive onboarding state machine.">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "hood-connect",
+  "description": "hood-connect is a wallet and onboarding kit for Robinhood Chain (4663 / 46630) dApps: add network, fund and connect with one React component, wagmi connector or web component. EIP-6963 discovery and an exhaustive onboarding state machine.",
+  "url": "https://nirholas.github.io/robinhood-chain-connect/",
+  "codeRepository": "https://github.com/nirholas/robinhood-chain-connect",
+  "programmingLanguage": "TypeScript",
+  "runtimePlatform": "Node.js ^22.20.0 || >=24.5.0",
+  "version": "0.1.1",
+  "author": {
+    "@type": "Person",
+    "name": "nirholas",
+    "url": "https://github.com/nirholas"
+  }
+}</script>
 <link rel="stylesheet" href="./site.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%8C%3C/text%3E%3C/svg%3E">
 </head>
@@ -292,7 +317,7 @@ o.start()</code></pre>
   <span class="kw">return</span> &lt;HoodConnect config={{ chain: <span class="str">'mainnet'</span> }} theme=<span class="str">"auto"</span> /&gt;
 }</code></pre>
   <p class="sub" style="margin-top:22px">
-    Node 20 or newer. <code>viem</code> is a peer dependency; <code>react</code>,
+    Node <code>^22.20.0 || &gt;=24.5.0</code>. <code>viem</code> is a peer dependency; <code>react</code>,
     <code>wagmi</code>, <code>@wagmi/core</code>, and <code>qrcode-generator</code> are
     optional peers, so the base install stays small. Full wiring for Next.js, wagmi, and a
     plain page is in
