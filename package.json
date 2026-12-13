@@ -111,7 +111,7 @@
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "@wagmi/core": "^2.16.0",
+    "@wagmi/core": "^3.6.10",
     "jsdom": "^25.0.1",
     "qrcode-generator": "^1.4.4",
     "react": "^19.3.1",
